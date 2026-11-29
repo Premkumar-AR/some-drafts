@@ -1,0 +1,35 @@
+name: Deploy wedding invitation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare static invitation
+        run: |
+          mkdir dist
+          cp index.html *.css *.js .nojekyll dist/
+          cp -R art dist/art
+      - name: Upload invitation
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Publish invitation
+        id: deployment
+        uses: actions/deploy-pages@v4
+

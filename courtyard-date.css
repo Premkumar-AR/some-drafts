@@ -1,0 +1,191 @@
+.invitation-flow {
+  width: 100%; height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+.invitation-flow::-webkit-scrollbar { display: none; }
+.invitation-flow > section {
+  position: relative; inset: auto;
+  height: 100%; width: 100%;
+  scroll-snap-align: start; scroll-snap-stop: always;
+}
+.date-scroll {
+  display: none; position: absolute; bottom: max(19px,env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%);
+  align-items: center; gap: .65em; white-space: nowrap;
+  padding: 7px 13px; border-radius: 30px;
+  font: 500 13px/1.2 "Segoe UI", Arial, sans-serif;
+  background: #fff1daeb; color: #59382e; text-decoration: none;
+}
+.frame[data-state="open"] .date-scroll { display: flex; }
+.date-scroll:focus-visible { outline: 3px solid #792e31; outline-offset: 2px; }
+.date-scene {
+  overflow: hidden; isolation: isolate; container-type: size;
+  background: #e8cfac url("art/courtyard/court-wide.webp") center / 100% 100% no-repeat;
+  --target-height: 34%;
+}
+.date-scene[hidden] { display: none; }
+.date-person {
+  position: absolute; bottom: 7%;
+  background-repeat: no-repeat; background-position: 0 0; background-size: 300% 100%;
+}
+.date-person::after {
+  content: ""; position: absolute; z-index: -1;
+  left: 11%; right: 8%; bottom: .55%; height: 1%;
+  background: #5b3a26a8; border-radius: 50%;
+  box-shadow: -.8em .1em .38em #593c2659; filter: blur(2px);
+}
+.date-bride {
+  left: 18%; transform: translateX(-50%);
+  height: min(47cqh, 65cqw); aspect-ratio: 318 / 800;
+  background-image: url("art/courtyard/bride-smile.webp");
+}
+.date-groom {
+  right: 18%; transform: translateX(50%);
+  height: min(51cqh, 70cqw); aspect-ratio: 254 / 800;
+  background-image: url("art/courtyard/groom-smile.webp");
+}
+.date-scene[data-smile="1"] .date-person { background-position-x: 50%; }
+.date-scene[data-smile="2"] .date-person { background-position-x: 100%; }
+.date-heart, .date-paper {
+  position: absolute; top: var(--target-height); left: 50%;
+  transform: translate(-50%, -50%);
+}
+.date-heart {
+  display: none;
+  width: min(28cqw, 31cqh); aspect-ratio: 675 / 725;
+}
+.date-heart i {
+  position: absolute; inset: 0;
+  background: url("art/courtyard/heart.webp") center / contain no-repeat;
+}
+.date-heart i + i { visibility: hidden; }
+.date-scene[data-phase="burst"] .date-heart i:first-child {
+  clip-path: polygon(0 0,51% 0,46% 22%,56% 39%,47% 54%,53% 74%,48% 100%,0 100%);
+}
+.date-scene[data-phase="burst"] .date-heart i + i {
+  visibility: visible;
+  clip-path: polygon(51% 0,100% 0,100% 100%,48% 100%,53% 74%,47% 54%,56% 39%,46% 22%);
+}
+.date-paper {
+  z-index: 1;
+  display: grid; align-content: center; justify-items: center;
+  width: min(45cqw, 77cqh); aspect-ratio: 1093 / 627;
+  background: url("art/courtyard/plaque.webp") center / contain no-repeat;
+  color: #58293a; text-align: center;
+  font: 400 min(3.75cqw, 6.1cqh)/1.08 "Baskerville", "Palatino Linotype", Georgia, serif;
+  padding-top: .2em;
+}
+.date-paper h2, .date-paper p { font: inherit; margin: 0; }
+.date-paper h2 { font-size: calc(1em - 2px); }
+.date-paper p { margin-top: .18em; font-size: calc(.82em - 2px); }
+.date-type { display: inline-grid; vertical-align: top; }
+.date-type > * { grid-area: 1 / 1; white-space: pre; }
+.date-scene[data-phase="burst"] .date-type > :first-child { opacity: 0; }
+.typed-ink { display: none; position: relative; justify-self: start; }
+.date-scene[data-phase="burst"] .typed-ink { display: block; }
+.typed-ink[data-writing]::after {
+  content: ""; position: absolute; left: calc(100% + 1px); bottom: .12em;
+  width: 1px; height: .72em; background: #9c7343;
+}
+.venue-map {
+  display: inline-flex; align-items: center; gap: .5em; min-height: 44px;
+  margin-top: .32em; padding-inline: .65em; border-radius: 6px;
+  color: #663b30; text-decoration: none;
+  font: 600 clamp(12px, 1.15cqw, 16px)/1.2 "Segoe UI", Arial, sans-serif;
+  letter-spacing: .035em;
+}
+.venue-map svg { width: clamp(25px, 2.7cqw, 36px); height: auto; }
+.venue-map span { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #ac8256; }
+.venue-map:focus-visible { outline: 2px solid #783b46; outline-offset: 1px; }
+.date-scene[data-phase="burst"] .date-paper:not([data-map-ready]) .venue-map { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .venue-map { transition: opacity .28s ease; }
+  .compass-needle { transform-origin: 18px 18px; transition: transform .68s cubic-bezier(.18,.88,.35,1.32); }
+  .date-scene[data-phase="burst"] .date-paper:not([data-map-ready]) .compass-needle { transform: rotate(-55deg); }
+  .venue-map:is(:hover, :focus-visible) .compass-needle { transform: rotate(18deg); }
+  /* The two material masks follow opposite slopes in the photographed gold trim. */
+  .date-paper::before, .date-paper::after {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background: url("art/courtyard/plaque-foil.webp") center top / 100% 200% no-repeat;
+    --peak: var(--foil-light, -36%);
+    --glint: linear-gradient(106deg,
+      transparent calc(var(--peak) - 19%), rgb(0 0 0 / .30) calc(var(--peak) - 8%),
+      #000 calc(var(--peak) - 1%), #000 calc(var(--peak) + 1%),
+      rgb(0 0 0 / .24) calc(var(--peak) + 7%), transparent calc(var(--peak) + 18%));
+    -webkit-mask-image: var(--glint);
+    mask-image: var(--glint);
+  }
+  .date-paper::after {
+    background-position: center bottom;
+    --peak: calc(var(--foil-light, -36%) + 7%);
+  }
+}
+.date-scene:is([data-phase="ready"], [data-phase="flight"]) .date-paper { visibility: hidden; }
+.date-scene:is([data-phase="ready"], [data-phase="flight"], [data-phase="burst"]) .date-heart { display: block; }
+.date-effects { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.date-countdown {
+  position: absolute; z-index: 1; left: 50%;
+  top: calc(var(--target-height) + min(12.91cqw, 22.1cqh) + 2.3cqh);
+  width: min(31cqw, 50cqh); transform: translateX(-50%);
+  padding: 3px; border: 1px solid #aa8046; border-radius: 999px;
+  color: #63303b; visibility: hidden; opacity: 0;
+  background: linear-gradient(112deg, #856239, #e5bd78 12%, #fff1c7 32%, #b58a4c 55%, #efd39a 78%, #94692f);
+  box-shadow: 0 5px 10px -6px #6e3e2e80, inset 0 1px 0 #fff1ce;
+}
+.date-countdown[hidden] { display: none; }
+.date-scene[data-countdown-ready] .date-countdown { visibility: visible; opacity: 1; }
+.date-countdown dl {
+  display: grid; grid-template-columns: repeat(4,1fr); margin: 0;
+  padding: min(.75cqw, 1.05cqh) 5%;
+  border: 1px solid #a77e4b91; border-radius: inherit;
+  background: radial-gradient(ellipse at 38% 0, #fff8e8, #f6e7ce 65%, #e7cfa6);
+  box-shadow: inset 0 2px 3px #8654241f, inset 0 -1px 0 #fff6e3;
+}
+.date-countdown dl > div {
+  position: relative;
+  display: flex; flex-direction: column-reverse; align-items: center;
+  padding: 0 .15em;
+}
+.date-countdown dl > div + div::before {
+  content: ""; position: absolute; left: 0; top: 14%; height: 63%; width: 1px;
+  background: linear-gradient(transparent, #ba8b4b94 35%, #ba8b4b94 65%, transparent);
+  box-shadow: 1px 0 #fff9e185;
+}
+.date-countdown dd {
+  margin: 0; font: 400 min(3.5cqw, 5.2cqh)/1 Baskerville, "Palatino Linotype", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em; text-shadow: 0 1px #fff9e2;
+}
+.date-countdown dt {
+  color: #8b653c;
+  margin-top: .4em; font: 500 clamp(9px, .72cqw, 11px)/1.2 "Segoe UI", Arial, sans-serif;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .date-countdown { transition: opacity .6s ease; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .date-scene {
+    --target-height: 32%;
+    background-image: url("art/courtyard/court-tall.webp");
+  }
+  .date-person { bottom: 5.4%; }
+  .date-bride { left: 18%; height: min(43cqh, 82cqw); }
+  .date-groom { right: 18%; height: min(47cqh, 89cqw); }
+  .date-heart { width: min(45cqw, 31cqh); }
+  .date-paper { width: min(81cqw, 65cqh); font-size: min(6.65cqw, 5.2cqh); }
+  .date-countdown {
+    top: calc(var(--target-height) + min(23.23cqw, 18.65cqh) + 1.2cqh);
+    width: min(69cqw, 49cqh);
+  }
+  .date-countdown dl { padding: min(2cqw, 1.2cqh) 5%; }
+  .date-countdown dd { font-size: min(7.5cqw, 4.3cqh); }
+  .date-countdown dt { font-size: 9px; letter-spacing: .055em; }
+}
+@media (max-width: 600px) {
+  .date-scroll { left: max(16px,env(safe-area-inset-left)); transform: none; }
+}

@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Blessing Script";
+  src: url("art/blessing/GreatVibes-Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+.blessing-scene {
+  container-type: size; isolation: isolate; overflow: hidden;
+  background: #f9e7d2; color: #621d2a;
+  --court: url("art/blessing/blessings-wide.webp");
+  --blessing-start-delay: 0s;
+  --blessing-card-delay: 3.55s;
+  --impact-x: 72%; --impact-y: 51.6cqh; --wave-width: 22%;
+}
+.blessing-scene[hidden] { display: none; }
+.blessing-art {
+  position: absolute; inset: 0;
+  background: var(--court) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.blessing-impact {
+  position: absolute; left: var(--impact-x); top: var(--impact-y);
+  width: var(--wave-width); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.blessing-wave, .blessing-petal, .blessing-reflection { position: absolute; display: block; }
+.blessing-wave {
+  width: 100%; height: auto; left: 0; top: 50%;
+  opacity: 0; transform: translateY(-50%);
+}
+.blessing-petal, .blessing-reflection {
+  left: 39.4%; bottom: 50%; width: 21.2%; aspect-ratio: 87 / 76;
+  transform-origin: 50% 96%;
+}
+.blessing-petal { height: auto; transform: scaleY(.53) rotate(3deg); }
+.blessing-reflection {
+  background: url("art/blessing/petal.webp") center / contain no-repeat;
+  transform: scaleY(-.33) rotate(3deg); opacity: .25;
+  mask-image: linear-gradient(to top, #000 8%, transparent 95%);
+}
+.blessing-card {
+  --card-x: 0px;
+  --divider-top: 55.7%; --divider-width: 54%; --divider-delay: calc(var(--blessing-card-delay) + 1.55s);
+  position: absolute; left: 8%; top: 2%; width: min(42cqw, 72cqh);
+  aspect-ratio: 4 / 5; container-type: size;
+  transform: translate3d(var(--card-x), 0, 0);
+}
+.blessing-card-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.blessing-copy {
+  position: absolute; inset: 0; text-align: center;
+  font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+}
+.blessing-copy h2 {
+  position: absolute; top: 16%; left: 16%; width: 68%; margin: 0;
+  font: italic 400 5.3cqw/1.1 Baskerville, "Palatino Linotype", Georgia, serif;
+}
+.blessing-copy h2 span { display: block; }
+.blessing-bride, .blessing-groom {
+  position: absolute; left: 13%; width: 74%; margin: 0;
+}
+.blessing-bride { top: 27%; }
+.blessing-groom { top: 59.5%; }
+.blessing-divider {
+  position: absolute; left: 50%; top: var(--divider-top); width: var(--divider-width); height: auto;
+  transform: translate(-50%, -50%); mix-blend-mode: multiply;
+  filter: brightness(1.25) contrast(1.12) saturate(.65); pointer-events: none;
+}
+.blessing-copy p span { display: block; }
+.blessing-name {
+  font: 400 calc(17cqw - 4px)/1.12 "Blessing Script", "Great Vibes", "Monotype Corsiva", cursive;
+}
+.blessing-relation { margin-top: .04em; font-size: 4.2cqw; line-height: 1.15; }
+.blessing-parents { margin-top: .15em; font-size: 5.6cqw; line-height: 1.13; letter-spacing: -.025em; }
+@media (max-aspect-ratio: 1/1) {
+  .blessing-scene {
+    --court: url("art/blessing/blessings-tall.webp");
+    --impact-x: 50%; --impact-y: 74.8cqh; --wave-width: 48%;
+  }
+  .blessing-card {
+    --card-x: -50%; left: 50%; width: min(94cqw, 52cqh);
+    top: calc(68cqh - min(117.5cqw, 65cqh));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blessing-scene[data-motion] { --blessing-play: paused; }
+  .blessing-scene[data-motion="playing"] { --blessing-play: running; }
+  .blessing-scene[data-motion] .blessing-petal {
+    animation: petal-landing 2.2s linear var(--blessing-start-delay) both var(--blessing-play);
+  }
+  .blessing-scene[data-motion] .blessing-wave {
+    animation: petal-wave 1.85s ease-out calc(1.5s + var(--blessing-start-delay)) both var(--blessing-play);
+  }
+  .blessing-scene[data-motion] .blessing-reflection {
+    animation: petal-mirror .35s ease-out calc(1.5s + var(--blessing-start-delay)) both var(--blessing-play);
+  }
+  .blessing-scene[data-motion] .blessing-card {
+    animation: blessing-card-arrives .8s cubic-bezier(.2,.65,.25,1) calc(var(--blessing-card-delay) + var(--blessing-start-delay)) both var(--blessing-play);
+  }
+  .blessing-scene[data-motion] .blessing-copy > * {
+    animation: family-ink .7s ease-out calc(var(--ink-time) + var(--blessing-start-delay)) both var(--blessing-play);
+  }
+  .blessing-copy h2 { --ink-time: calc(var(--blessing-card-delay) + .7s); }
+  .blessing-bride { --ink-time: calc(var(--blessing-card-delay) + 1.1s); }
+  .blessing-divider { --ink-time: var(--divider-delay); }
+  .blessing-groom { --ink-time: calc(var(--blessing-card-delay) + 1.8s); }
+}
+@keyframes blessing-card-arrives {
+  from { opacity: 0; transform: translate3d(var(--card-x), 18px, 0); }
+  to { opacity: 1; transform: translate3d(var(--card-x), 0, 0); }
+}
+@keyframes petal-landing {
+  0%, 9% { transform: translate(-35%, calc(-1 * var(--impact-y) - 18px)) rotate(-7deg); }
+  25% { transform: translate(-80%, calc(-.76 * var(--impact-y))) rotate(-17deg) scaleY(.95); }
+  45% { transform: translate(20%, calc(-.4 * var(--impact-y))) rotate(11deg) scaleY(.84); }
+  58% { transform: translate(-4%, calc(-.14 * var(--impact-y))) rotate(6deg) scaleY(.81); }
+  68% { transform: scaleY(.70) rotate(2deg); }
+  76% { transform: scaleY(.53) rotate(6deg); }
+  86% { transform: scaleY(.56) rotate(1deg); }
+  100% { transform: scaleY(.53) rotate(3deg); }
+}
+@keyframes petal-wave {
+  0% { transform: translateY(-50%) scale(.08); opacity: 0; }
+  13% { opacity: .96; }
+  44% { transform: translateY(-50%) scale(.85); opacity: 1; }
+  100% { transform: translateY(-50%) scale(1.35); opacity: 0; }
+}
+@keyframes petal-mirror { from { opacity: 0; } to { opacity: .25; } }
+@keyframes family-ink { from { opacity: 0; } to { opacity: 1; } }

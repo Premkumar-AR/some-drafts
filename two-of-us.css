@@ -1,0 +1,96 @@
+.memory-scene {
+  container-type: size;
+  overflow: hidden;
+  isolation: isolate;
+  color: #6e1d2a;
+  background: #fff1dc url("art/two-of-us/watercolor-wide.webp") center / 100% 100% no-repeat;
+}
+.memory-scene[hidden] { display: none; }
+.memory-doodles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.memory-doodle { position: absolute; display: block; background: center / contain no-repeat; opacity: .55; }
+.doodle-book, .doodle-cones, .doodle-shore {
+  background: #af7c42;
+  -webkit-mask: var(--doodle-image) center / contain no-repeat;
+  mask: var(--doodle-image) center / contain no-repeat;
+}
+.doodle-book { left: 7%; top: 10%; width: min(12cqw, 18cqh); aspect-ratio: 1.5; --doodle-image: url("art/two-of-us/sketch-book.webp"); }
+.doodle-coffee { left: 27%; top: 9%; width: min(10cqw, 17cqh); aspect-ratio: 170 / 112; background-image: url("art/two-of-us/doodle-coffee.svg?v=champagne"); transform: rotate(-7deg); }
+.doodle-cones { left: 46%; top: 8%; width: min(6cqw, 10cqh); aspect-ratio: 1; --doodle-image: url("art/two-of-us/sketch-cones.webp"); }
+.doodle-hearts { left: 47%; top: 38%; width: min(6cqw, 9cqh); aspect-ratio: 1.1; background-image: url("art/two-of-us/doodle-hearts.svg?v=champagne"); transform: rotate(9deg); }
+.doodle-camera { left: 44%; bottom: 12%; width: min(8cqw, 13cqh); aspect-ratio: 145 / 110; background-image: url("art/two-of-us/doodle-camera.svg?v=champagne"); transform: rotate(8deg); }
+.doodle-shore { left: 12%; bottom: 9%; width: min(20cqw, 32cqh); aspect-ratio: 2; --doodle-image: url("art/two-of-us/sketch-shore.webp"); }
+.doodle-jasmine { right: 3%; top: 23%; width: min(7cqw, 12cqh); aspect-ratio: 100 / 210; background-image: url("art/two-of-us/doodle-jasmine.svg?v=champagne"); transform: rotate(16deg); }
+.doodle-tickets { right: 2.5%; bottom: 16%; width: min(8cqw, 13cqh); aspect-ratio: 160 / 112; background-image: url("art/two-of-us/doodle-tickets.svg?v=champagne"); transform: rotate(-11deg); }
+.memory-stage {
+  position: absolute; left: 70%; top: 50%;
+  width: min(54cqw, 66cqh); aspect-ratio: 941 / 1672;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.memory-envelope { position: absolute; left: 6.91%; top: 43.36%; width: 93.09%; height: auto; }
+.memory-pocket, .memory-carriage { position: absolute; inset: 0; }
+.memory-carriage { transform-origin: 41.23% 15.85%; }
+.memory-print {
+  position: absolute; left: 8.08%; top: 17.94%; width: 66.69%; height: 68.35%;
+  transform-origin: left top; transform: rotate(-6.3deg);
+  background: #f9efdf url("art/two-of-us/paper.webp") center / 340px;
+  box-shadow: .22cqh .8cqh 1.1cqh -.3cqh #54371968, 0 1px 2px #633f201a;
+}
+.memory-photos {
+  position: absolute; inset: 1.6% 3.05% 1.8%; display: grid;
+  grid-template-rows: 368fr 327fr 365fr; gap: 1.55%;
+}
+.memory-photos img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+#memory-heading, .memory-inscription {
+  position: absolute; left: 5%; width: 38%; margin: 0;
+  text-align: center;
+}
+#memory-heading {
+  bottom: 51%;
+  font: 400 min(5.5cqw, 9.1cqh)/1.1 "Baskerville", "Palatino Linotype", Georgia, serif;
+  letter-spacing: -.035em;
+}
+.memory-inscription { top: 53%; }
+.memory-inscription img { display: block; margin: auto; width: 91%; height: auto; }
+@media (max-aspect-ratio: 1/1) {
+  .memory-scene { background-image: url("art/two-of-us/watercolor-tall.webp"); }
+  .memory-doodle { display: none; }
+  .doodle-book { display: block; left: 5%; top: 1%; width: min(16cqw, 7cqh); }
+  .doodle-cones { display: block; left: auto; right: 3.5%; top: 21%; width: min(12cqw, 5cqh); }
+  .doodle-shore { display: block; left: 50%; bottom: 1%; width: min(20cqw, 9cqh); transform: translateX(-50%); }
+  .memory-stage { left: 50%; width: min(100cqw, 56.28cqh); }
+  #memory-heading, .memory-inscription {
+    left: 50%; width: min(96cqw, 54cqh); transform: translateX(-50%);
+  }
+  #memory-heading {
+    bottom: calc(50% + min(69.5cqw, 39.1cqh));
+    font-size: min(9.4cqw, 5.3cqh);
+  }
+  .memory-inscription { top: calc(50% + min(69cqw, 38.83cqh)); }
+  .memory-inscription img { width: 83%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .memory-scene[data-motion] { --play: paused; }
+  .memory-scene[data-motion="playing"] { --play: running; }
+  .memory-scene[data-motion] .memory-carriage {
+    animation: memory-rise 3.3s ease-in-out .35s both var(--play);
+  }
+  .memory-scene[data-motion] .memory-pocket {
+    animation: memory-clear-lip 2.85s steps(1, end) both var(--play);
+  }
+  .memory-scene[data-motion] .memory-inscription {
+    animation: memory-note .65s ease-out 3.55s both var(--play);
+  }
+}
+@keyframes memory-rise {
+  from { transform: translate(14.13%, 54.84%) rotate(9deg) scale(.80); }
+  75.76% { transform: translate(4.14%, -2.99%) rotate(3.5deg) scale(.78); }
+  to { transform: none; }
+}
+/* The print stays behind the photographed V-shaped pocket until its bottom
+   corners clear the lip. It can then settle over the front of the envelope. */
+@keyframes memory-clear-lip {
+  from { clip-path: polygon(0 0,100% 0,100% 67%,96.1% 67%,73.43% 74.22%,54.41% 77.21%,36.45% 73.86%,15.83% 65.25%,0 65.25%); }
+  to { clip-path: none; }
+}
+@keyframes memory-note { from { opacity: 0; } to { opacity: 1; } }

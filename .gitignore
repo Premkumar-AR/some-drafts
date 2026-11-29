@@ -1,0 +1,4 @@
+node_modules/
+.asset-backups/
+.asset-candidates/
+asset-checks/

@@ -1,0 +1,139 @@
+.family-welcome {
+  display: grid; place-items: center; overflow: hidden; isolation: isolate;
+  container-type: size; color: #681b23;
+  background: #54111b url("art/two-of-us/paper.webp") center / 280px;
+  background-blend-mode: multiply;
+}
+.family-invitation {
+  position: relative; container-type: size;
+  width: min(96cqw, 153.39cqh); aspect-ratio: 1585 / 992;
+  box-shadow: 0 7px 30px #27080c80;
+  font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+  text-align: center;
+}
+.welcome-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.family-invitation :is(h2,h3,p) { margin: 0; font-weight: 400; }
+.family-invitation > :is(h2,p,.welcome-parents) { transform: translateZ(0); }
+.welcome-writing-pen {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2;
+  opacity: 0; pointer-events: none;
+}
+.welcome-writing-pen img {
+  display: block; width: clamp(48px, 6.4cqw, 88px); max-width: none; height: auto;
+  transform: translate(-6.7%, -94.98%);
+  transform-origin: 6.7% 94.98%;
+  filter: drop-shadow(1px 2px 1.2px #4a281e47);
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-writing-pen { display: none; }
+}
+#welcome-family-heading {
+  position: absolute; left: 18%; width: 64%; top: 19.1%;
+  font-size: min(3.6cqw, 5.8cqh); font-style: italic; line-height: 1.1; letter-spacing: -.025em;
+}
+.welcome-introduction, .welcome-wishes, .welcome-family-closing {
+  position: absolute; left: 19%; width: 62%;
+  font: 400 min(2.04cqw, 3.3cqh)/1.23 Georgia, serif; color: #592c25;
+}
+.welcome-introduction { top: 26.6%; }
+.welcome-introduction span:last-child { display: block; }
+.welcome-couple-names {
+  position: absolute; left: 14%; top: 34.1%; width: 72%;
+  font-size: min(7cqw, 11.2cqh); font-style: italic; line-height: 1; letter-spacing: -.045em;
+  padding-bottom: .3em;
+}
+.welcome-couple-names i { font-size: .86em; }
+.welcome-wishes { top: 47.1%; }
+.welcome-wishes span:last-child { display: block; }
+.welcome-parents {
+  position: absolute; left: 17%; width: 66%; top: 58.2%;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 7%;
+}
+.welcome-parents h3 { font-size: min(2.14cqw, 3.45cqh); font-style: italic; line-height: 1.2; }
+.welcome-parents p {
+  padding-top: .25em;
+  font-size: min(3.15cqw, 5.05cqh); line-height: 1.15; letter-spacing: -.025em;
+}
+.welcome-family-closing { top: 70.5%; font-size: min(2.04cqw, 3.3cqh); }
+.welcome-family-closing span { display: block; }
+.family-invitation .welcome-tamil {
+  position: absolute; top: 80.1%; left: 17%; width: 66%;
+  font-family: "Nirmala UI", "Tamil MN", "Tamil Sangam MN", sans-serif;
+  font-size: min(2.6cqw, 4.2cqh); line-height: 1.5; font-weight: 400;
+}
+@media (max-aspect-ratio: 1/1) {
+  .family-invitation { width: min(100cqw, 53.97cqh); aspect-ratio: 940 / 1672; }
+  #welcome-family-heading {
+    left: 14%; width: 72%; top: 15.2%;
+    font-size: min(8.2cqw, 4.7cqh); line-height: 1.07;
+  }
+  #welcome-family-heading span { display: block; }
+  .welcome-introduction, .welcome-wishes, .welcome-family-closing {
+    left: 12.5%; width: 75%; font-size: min(4.4cqw, 2.5cqh); line-height: 1.27;
+  }
+  .welcome-introduction { top: 26.3%; }
+  .welcome-introduction span, .welcome-wishes span { display: block; }
+  .welcome-couple-names {
+    top: 37.2%; left: 11%; width: 78%;
+    font-size: min(10.6cqw, 6cqh); line-height: 1.04;
+  }
+  .welcome-wishes { top: 47.1%; }
+  .welcome-parents { left: 13%; width: 74%; top: 60.4%; column-gap: 6%; }
+  .welcome-parents h3 { font-size: min(4cqw, 2.3cqh); line-height: 1.2; }
+  .welcome-parents p { font-size: min(6.4cqw, 3.65cqh); padding-top: .32em; line-height: 1.13; }
+  .welcome-parents p span { display: block; }
+  .welcome-family-closing { top: 73.5%; font-size: min(4.1cqw, 2.35cqh); line-height: 1.27; }
+  .family-invitation .welcome-tamil {
+    top: 81.7%; left: 12%; width: 76%; font-size: min(5.1cqw, 2.9cqh); line-height: 1.5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .family-welcome[data-motion] { --welcome-play: paused; }
+  .family-welcome[data-motion="playing"] { --welcome-play: running; }
+  .family-welcome[data-motion] #welcome-family-heading {
+    animation: family-welcome-ink .7s ease-out .15s both var(--welcome-play);
+  }
+  .family-welcome[data-motion] .welcome-introduction {
+    animation: family-welcome-ink .7s ease-out .4s both var(--welcome-play);
+  }
+  .family-welcome[data-motion] .welcome-couple-names {
+    animation: family-welcome-ink .85s ease-out .75s both var(--welcome-play);
+  }
+  .family-welcome[data-motion] .welcome-wishes {
+    animation: family-welcome-ink .7s ease-out 3.4s both var(--welcome-play);
+  }
+  .family-welcome[data-motion] .welcome-parents {
+    animation: family-welcome-ink .85s ease-out 3.8s both var(--welcome-play);
+  }
+  .family-welcome[data-motion] .welcome-family-closing {
+    animation: family-welcome-ink .8s ease-out 4.5s both var(--welcome-play);
+  }
+  .family-welcome[data-motion] .welcome-tamil {
+    animation: welcome-signature .001s linear 7.95s both var(--welcome-play);
+  }
+  .family-welcome[data-motion]:not([data-handwriting]) .welcome-tamil {
+    opacity: 0; animation: none;
+  }
+  .family-welcome[data-handwriting][data-motion] :is(.welcome-couple-names,.welcome-tamil) {
+    -webkit-mask-image: var(--pen-mask); mask-image: var(--pen-mask);
+    mask-clip: no-clip;
+  }
+  .family-welcome[data-handwriting][data-motion] .welcome-couple-names {
+    animation: none;
+  }
+  .family-welcome[data-motion] .welcome-pen-stroke {
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: welcome-pen-line var(--stroke-duration) linear var(--stroke-delay) both var(--welcome-play);
+  }
+  .family-welcome[data-motion] .welcome-pen-finish {
+    animation: family-welcome-ink .16s ease-out var(--stroke-delay) both var(--welcome-play);
+  }
+  .family-welcome[data-motion="complete"] :is(
+    #welcome-family-heading,.welcome-introduction,.welcome-couple-names,
+    .welcome-wishes,.welcome-parents,.welcome-family-closing,.welcome-tamil,
+    .welcome-pen-stroke,.welcome-pen-finish
+  ) { animation-delay: -10s; }
+}
+@keyframes family-welcome-ink { from { opacity: 0; } to { opacity: 1; } }
+@keyframes welcome-signature { from { opacity: 1; } to { opacity: 1; } }
+@keyframes welcome-pen-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

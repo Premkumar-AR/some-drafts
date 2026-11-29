@@ -1,0 +1,13 @@
+{
+  "name": "wedding-invitation",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "assets:audit": "node tools/optimize-assets.cjs audit",
+    "assets:optimize": "node tools/optimize-assets.cjs optimize",
+    "assets:restore": "node tools/optimize-assets.cjs restore"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}

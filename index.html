@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efdfc7">
+  <title>Arjun &amp; Meera · The curtain opens</title>
+  <link rel="stylesheet" href="theatre.css?film=1">
+  <link rel="stylesheet" href="jasmine-card.css">
+  <link rel="stylesheet" href="courtyard-date.css?v=countdown-fit-2">
+  <link rel="stylesheet" href="family-blessing.css?v=card-after-ripple">
+  <link rel="stylesheet" href="two-of-us.css?v=warm-watercolor">
+  <link rel="stylesheet" href="blue-hour.css?v=balanced-mobile">
+  <link rel="stylesheet" href="venue-map.css?v=trace-pointer-copy">
+  <link rel="stylesheet" href="family-welcome.css?v=full-descenders">
+  <link rel="stylesheet" href="closing.css?v=compact-mobile-ending">
+  <script src="namaste-film.js" defer></script>
+  <script src="jasmine-card.js" defer></script>
+  <script src="theatre.js?opening=jasmine" defer></script>
+  <script src="courtyard-date.js?v=countdown-fit-2" defer></script>
+  <script src="welcome-handwriting.js?v=full-descenders" defer></script>
+  <script src="scene-reveals.js?v=lotus-card" defer></script>
+  <script src="closing.js" defer></script>
+  <script src="blue-hour.js?v=balanced-mobile-shadow-85" defer></script>
+  <script src="venue-map.js" defer></script>
+</head>
+<body>
+  <main class="invitation-flow" aria-label="Wedding invitation">
+    <section class="theatre" aria-label="The welcome">
+    <!-- Approved first section: guests open the curtains, then the couple bows with palms already joined. -->
+    <div class="frame" id="frame" data-state="closed">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="art/film/stage-tall.webp">
+        <img class="stage" id="stage" src="art/film/stage-wide.webp" width="1536" height="1024"
+          alt="Meera and Arjun face their guests with palms joined in namaste on a flower-lined stage." fetchpriority="high">
+      </picture>
+      <div id="gesture" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="art/film/floor-tall.webp">
+          <img class="backdrop" src="art/film/floor-wide.webp" alt="">
+        </picture>
+        <video muted playsinline preload="none" poster="art/film/namaste-poster.webp"></video>
+        <canvas width="432" height="432"></canvas>
+      </div>
+      <div class="house-light" id="house-light" aria-hidden="true"></div>
+      <div class="dedication" id="dedication">
+        <p class="family">Namaste</p>
+        <h1 id="names" tabindex="-1">Arjun <i>&amp;</i> Meera</h1>
+        <p class="welcome">We invite you to celebrate our wedding.</p>
+      </div>
+      <img class="closed-silk" id="silk" src="art/silk.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <canvas id="cloth" aria-hidden="true"></canvas>
+      <button type="button" class="front sealed-card" id="open" aria-label="You’re invited. Tap to open the curtains" aria-controls="dedication">
+        <span class="invitation-sheet">
+          <span class="invitation-copy">
+            <span class="invitation-title">You’re invited</span>
+            <span class="invitation-action">Tap to open <i aria-hidden="true"></i></span>
+          </span>
+        </span>
+        <span class="wax-origin" aria-hidden="true">
+          <span class="wax-face">
+            <img class="wax-seal" src="art/jasmine-seal.webp" width="237" height="240" alt="">
+            <canvas class="wax-dust" width="540" height="372" hidden></canvas>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="replay" id="replay" hidden>Replay entrance <span aria-hidden="true">↺</span></button>
+      <a class="date-scroll" href="#wedding-date">Scroll for the date <span aria-hidden="true">↓</span></a>
+    </div>
+    </section>
+    <section class="date-scene" id="wedding-date" aria-label="Wedding date and location" hidden>
+      <div class="date-person date-bride" role="img" aria-label="Meera looks up toward the center of the courtyard"></div>
+      <div class="date-person date-groom" role="img" aria-label="Arjun looks up toward the center of the courtyard"></div>
+      <div class="date-heart" aria-hidden="true"><i></i><i></i></div>
+      <div class="date-paper">
+        <h2><span class="date-type"><time datetime="2027-01-24">24 January 2027</time></span></h2>
+        <p><span class="date-type"><span>Chennai</span></span></p>
+        <a class="venue-map" href="https://www.google.com/maps/search/?api=1&amp;query=Chennai%2C%20Tamil%20Nadu%2C%20India"
+          target="_blank" rel="noopener noreferrer" aria-label="View Chennai on Google Maps (opens in a new tab)">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="compass-brass" x1="4" y1="3" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#83502c"/><stop offset=".3" stop-color="#f5d998"/>
+                <stop offset=".56" stop-color="#aa7738"/><stop offset=".8" stop-color="#e9c781"/><stop offset="1" stop-color="#81502b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="18" cy="18" r="16" fill="url(#compass-brass)" stroke="#855c38" stroke-width=".8"/>
+            <circle cx="18" cy="18" r="13.4" fill="#fff3d9" stroke="#996d42" stroke-width=".8"/>
+            <path d="M18 6v2.7m12 9.3h-2.7M18 30v-2.7M6 18h2.7" stroke="#976934" stroke-width="1.3"/>
+            <g class="compass-needle">
+              <path d="m24.8 9.5-4 11.1-5.6-5.2z" fill="#893b46"/>
+              <path d="m11.2 26.5 4-11.1 5.6 5.2z" fill="#bc9253"/>
+              <circle cx="18" cy="18" r="1.5" fill="#ffe5ab" stroke="#78533b" stroke-width=".7"/>
+            </g>
+          </svg>
+          <span>View map</span>
+        </a>
+      </div>
+      <div class="date-countdown" role="timer" aria-live="off" aria-label="Time until our wedding"
+        data-wedding-at="2027-01-24T09:00:00+05:30" hidden>
+        <dl>
+          <div><dt>Days</dt><dd data-count="days">00</dd></div>
+          <div><dt>Hours</dt><dd data-count="hours">00</dd></div>
+          <div><dt>Minutes</dt><dd data-count="minutes">00</dd></div>
+          <div><dt>Seconds</dt><dd data-count="seconds">00</dd></div>
+        </dl>
+      </div>
+      <canvas class="date-effects" aria-hidden="true"></canvas>
+    </section>
+    <section class="blessing-scene" id="family-blessing" aria-labelledby="family-heading" hidden>
+      <div class="blessing-art" aria-hidden="true">
+        <div class="blessing-impact">
+          <img class="blessing-wave" src="art/blessing/wave.webp" width="410" height="88" alt="" decoding="async">
+          <div class="blessing-reflection"></div>
+          <img class="blessing-petal" src="art/blessing/petal.webp" width="87" height="76" alt="" decoding="async">
+        </div>
+      </div>
+      <div class="blessing-card">
+        <img class="blessing-card-image" src="art/blessing/invitation-card-blank.webp" width="1086" height="1448" alt="" loading="lazy" decoding="async">
+        <div class="blessing-copy">
+          <h2 id="family-heading">With the blessings <span>of our families</span></h2>
+          <p class="blessing-bride"><span class="blessing-name">Meera</span><span class="blessing-relation">daughter of</span><span class="blessing-parents">Lakshmi &amp; Raman</span></p>
+          <img class="blessing-divider" src="art/blessing/lotus-divider-supplied.png" width="290" height="40" alt="" aria-hidden="true" decoding="async">
+          <p class="blessing-groom"><span class="blessing-name">Arjun</span><span class="blessing-relation">son of</span><span class="blessing-parents">Revathi &amp; Anand</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="memory-scene" id="the-two-of-us" aria-labelledby="memory-heading" hidden>
+      <div class="memory-doodles" aria-hidden="true">
+        <span class="memory-doodle doodle-book"></span>
+        <span class="memory-doodle doodle-coffee"></span>
+        <span class="memory-doodle doodle-cones"></span>
+        <span class="memory-doodle doodle-hearts"></span>
+        <span class="memory-doodle doodle-camera"></span>
+        <span class="memory-doodle doodle-shore"></span>
+        <span class="memory-doodle doodle-jasmine"></span>
+        <span class="memory-doodle doodle-tickets"></span>
+      </div>
+      <h2 id="memory-heading">The Two of Us</h2>
+      <div class="memory-stage">
+        <img class="memory-envelope" src="art/two-of-us/envelope.webp" width="876" height="815" alt="" loading="lazy">
+        <div class="memory-pocket">
+          <div class="memory-carriage">
+            <div class="memory-print">
+              <div class="memory-photos">
+                <img src="art/two-of-us/bookshop.webp" width="588" height="368" alt="Meera shows Arjun a page in a book at a Chennai bookshop." loading="lazy">
+                <img src="art/two-of-us/ice-cream.webp" width="588" height="327" alt="They laugh over mango and strawberry ice creams at a street cart." loading="lazy">
+                <img src="art/two-of-us/seafront.webp" width="588" height="365" alt="Meera and Arjun walk side by side along the Chennai seafront at dusk." loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="memory-inscription"><img src="art/two-of-us/inscription.webp" width="750" height="152"
+        alt="Our favourite days are the ones we spend together." loading="lazy"></p>
+    </section>
+    <section class="blue-hour-scene" id="blue-hour" aria-labelledby="celebrations-heading" hidden>
+      <div class="blue-court">
+        <picture aria-hidden="true">
+          <source data-opening-poster media="(scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)" srcset="art/blue-hour/ivory/tall-shade.webp?v=shadow-85">
+          <source data-opening-poster media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset="art/blue-hour/ivory/wide-shade.webp?v=shadow-85">
+          <source media="(max-aspect-ratio: 1/1)" srcset="art/blue-hour/ivory/tall-lit.webp">
+          <img class="blue-plate" src="art/blue-hour/ivory/wide-lit.webp" alt="" loading="lazy" decoding="async">
+        </picture>
+        <canvas class="blue-lighting" aria-hidden="true"></canvas>
+        <span class="blue-wicks" aria-hidden="true" hidden></span>
+        <h2 id="celebrations-heading">Our Wedding <span>Celebrations</span></h2>
+        <!-- Illustrative schedule for the invitation preview. -->
+        <ol class="celebrations">
+          <li><h3>Haldi</h3><time datetime="2027-01-23T10:00:00+05:30">Sat 23 Jan <b>·</b> 10:00 AM</time></li>
+          <li><h3>Sangeet</h3><time datetime="2027-01-23T18:30:00+05:30">Sat 23 Jan <b>·</b> 6:30 PM</time></li>
+          <li><h3>Wedding</h3><time datetime="2027-01-24T09:00:00+05:30">Sun 24 Jan <b>·</b> 9:00 AM</time></li>
+          <li><h3>Reception</h3><time datetime="2027-01-24T19:00:00+05:30">Sun 24 Jan <b>·</b> 7:00 PM</time></li>
+        </ol>
+      </div>
+    </section>
+    <section class="venue-scene" id="venue-map" aria-labelledby="venue-heading" hidden>
+      <div class="venue-art">
+        <picture aria-hidden="true">
+          <source media="(max-aspect-ratio: 1/1)" srcset="art/venue-map/map-tall.webp">
+          <img class="venue-background" src="art/venue-map/map-wide.webp" width="1585" height="992" alt="" loading="lazy" decoding="async">
+        </picture>
+        <svg class="venue-trace venue-trace-wide" viewBox="0 0 1585 992" preserveAspectRatio="none" aria-hidden="true">
+          <path class="venue-glint" pathLength="1" d="M758 211 L751 238 734 258 728 280 702 296 691 317 688 342 674 361 667 389 667 420 664 437 673 459 659 479 650 502 646 529 635 553 633 572 616 577 603 584 602 603 576 610 576 634 585 657 569 669 566 692 548 700 538 724 515 731 501 748 481 762 470 780 451 783 443 804 426 813 417 842 396 854 386 880 371 887 357 907 339 919 324 921 318 939 307 926 307 902 289 877 286 851 277 831 278 807 268 790 277 770 265 748 268 724 256 699 249 678 231 673 240 652 232 633 219 617 220 588 209 568 207 537 211 514 198 493 196 464 180 447 179 416 168 399 171 376 156 360 165 342 158 321 180 311 198 302 217 309 233 300 251 310 267 294 281 304 301 288 305 263 326 253 317 237 339 235 355 222 363 204 378 203 371 188 385 174 405 180 419 169 446 172 459 157 486 157 506 150 523 152 540 140 534 127 556 115 584 116 602 106 615 112 629 102 647 104 662 94 677 95 695 107 719 110 735 100 739 92 754 96 769 91 781 98 777 116 766 139 766 158 755 178 759 192 Z"/>
+        </svg>
+        <svg class="venue-trace venue-trace-tall" viewBox="0 0 941 1672" preserveAspectRatio="none" aria-hidden="true">
+          <path class="venue-glint" pathLength="1" d="M741 453 L732 478 730 503 718 525 718 546 704 564 695 595 687 611 686 643 679 670 663 694 654 712 655 729 669 747 658 770 648 795 640 824 640 854 632 875 615 885 605 875 594 902 580 915 565 936 560 958 548 978 533 973 516 981 504 995 485 1003 471 1028 447 1042 441 1072 438 1093 416 1102 396 1102 385 1114 370 1124 366 1146 352 1150 342 1150 330 1171 328 1197 314 1213 307 1232 288 1240 280 1256 268 1264 257 1243 248 1219 233 1217 222 1194 218 1171 221 1151 214 1126 215 1109 221 1090 212 1075 215 1053 220 1035 217 1020 230 1001 225 978 217 960 218 940 207 923 190 939 174 929 163 930 159 911 149 897 153 877 142 859 139 836 133 818 132 799 128 784 132 773 122 756 109 762 98 749 104 737 93 729 99 716 87 707 89 693 81 681 91 666 106 664 114 651 136 657 147 650 169 659 187 650 200 657 215 654 235 668 242 646 244 629 259 623 275 632 285 613 297 613 298 592 308 579 310 560 297 547 301 534 317 527 337 534 355 523 369 523 374 506 388 503 408 514 421 515 437 533 449 529 459 518 472 525 485 512 494 488 490 476 503 468 520 470 530 460 546 463 561 467 584 458 580 446 591 434 607 438 614 452 632 446 650 450 663 433 677 428 679 414 692 410 707 409 716 397 716 384 729 377 741 385 749 400 748 415 739 429 Z"/>
+        </svg>
+        <h2 id="venue-heading">Find Your Way <span>to Us</span></h2>
+        <p class="venue-state">Tamil Nadu</p>
+        <div class="venue-location">
+          <span class="venue-halo" aria-hidden="true"></span>
+          <a class="venue-couple" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chennai%2C%20Tamil%20Nadu%2C%20India"
+            target="_blank" rel="noopener noreferrer" aria-label="Get directions to Chennai on Google Maps (opens in a new tab)">
+            <img src="art/venue-map/couple-pin.webp" width="420" height="525" alt="The bride and groom welcome you with namaste." loading="lazy" decoding="async">
+          </a>
+          <span class="venue-city">Chennai</span>
+        </div>
+        <div class="venue-details">
+          <!-- Sample venue and city. Replace the map query with the confirmed venue address. -->
+          <h3>The Wedding Courtyard</h3>
+          <p>Chennai, Tamil Nadu</p>
+          <a class="venue-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chennai%2C%20Tamil%20Nadu%2C%20India"
+            target="_blank" rel="noopener noreferrer" aria-label="Open directions to Chennai on Google Maps (opens in a new tab)">Tap the couple for directions <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="family-welcome" id="family-welcome" aria-labelledby="welcome-family-heading" hidden>
+      <div class="family-invitation">
+        <picture aria-hidden="true">
+          <source media="(max-aspect-ratio: 1/1)" srcset="art/family-welcome/frame-tall.webp">
+          <img class="welcome-frame" src="art/family-welcome/frame-wide.webp" width="1585" height="992" alt="" loading="lazy" decoding="async">
+        </picture>
+        <h2 id="welcome-family-heading"><span>With Love,</span> <span>From Our Families</span></h2>
+        <p class="welcome-introduction"><span>With hearts full of joy,</span> <span>we invite you and your family</span> <span>to celebrate the wedding of</span></p>
+        <p class="welcome-couple-names">Meera <i>&amp;</i> Arjun</p>
+        <p class="welcome-wishes"><span>Your presence and blessings</span> <span>will make this day</span> <span>even more special.</span></p>
+        <div class="welcome-parents">
+          <div>
+            <h3>Bride’s parents</h3>
+            <p><span>Lakshmi</span> <span>&amp; Raman</span></p>
+          </div>
+          <div>
+            <h3>Groom’s parents</h3>
+            <p><span>Revathi</span> <span>&amp; Anand</span></p>
+          </div>
+        </div>
+        <p class="welcome-family-closing"><span>Together with our relatives and friends,</span> <span>we look forward to welcoming you.</span></p>
+        <p class="welcome-tamil" lang="ta">அன்புடன் அழைக்கிறோம்</p>
+      </div>
+    </section>
+    <section class="contact-scene" id="family-contacts" aria-labelledby="contact-heading" hidden>
+      <svg class="contact-symbols" width="0" height="0" aria-hidden="true">
+        <defs>
+          <symbol id="contact-call" viewBox="0 0 24 24">
+            <path d="M7.1 3.2 9.6 7c.3.5.2 1-.2 1.4l-1.6 1.5a15.8 15.8 0 0 0 6.3 6.3l1.5-1.6c.4-.4.9-.5 1.4-.2l3.8 2.5c.5.3.7.8.5 1.3-.7 2.1-2.1 3-4.4 2.5C10 19.3 4.7 14 3.3 7.1c-.5-2.3.4-3.7 2.5-4.4.5-.2 1 .0 1.3.5Z" fill="currentColor"/>
+          </symbol>
+          <symbol id="contact-whatsapp" viewBox="0 0 24 24">
+            <path d="M20.6 11.8a8.8 8.8 0 0 1-13.1 7.6L3 20.7l1.3-4.3a8.8 8.8 0 1 1 16.3-4.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="m8.1 6.9 1.5 2.3-1.1 1.3a9.2 9.2 0 0 0 4.6 4.1l1.2-1.2 2.3 1.4c.1 1.6-1.4 2.1-2.8 1.6-4-1.2-6.9-4.2-7.1-7.2-.1-1.1.5-2 1.4-2.3Z" fill="currentColor"/>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="contact-content">
+        <h2 id="contact-heading">Here to Welcome You</h2>
+        <p class="contact-introduction">For a little help with your visit, our families are just a call away.</p>
+        <div class="contact-families">
+          <!-- Dummy numbers requested for this preview. Replace both links for each family before launch. -->
+          <div class="contact-family">
+            <div class="contact-name"><h3>Bride’s family</h3><p>Lakshmi &amp; Raman</p></div>
+            <div class="contact-actions">
+              <a class="family-call" href="tel:+910000000001" aria-label="Call the bride’s family at +91 00000 00001">
+                <svg width="20" height="20" aria-hidden="true"><use href="#contact-call"/></svg><span>Call</span>
+              </a>
+              <a class="family-whatsapp" href="https://wa.me/910000000001?text=Hello%21%20Could%20you%20help%20us%20with%20our%20visit%20for%20Arjun%20and%20Meera%27s%20wedding%3F" target="_blank" rel="noopener noreferrer" aria-label="Message the bride’s family on WhatsApp (opens in a new tab)">
+                <svg width="20" height="20" aria-hidden="true"><use href="#contact-whatsapp"/></svg><span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+          <div class="contact-family">
+            <div class="contact-name"><h3>Groom’s family</h3><p>Revathi &amp; Anand</p></div>
+            <div class="contact-actions">
+              <a class="family-call" href="tel:+910000000002" aria-label="Call the groom’s family at +91 00000 00002">
+                <svg width="20" height="20" aria-hidden="true"><use href="#contact-call"/></svg><span>Call</span>
+              </a>
+              <a class="family-whatsapp" href="https://wa.me/910000000002?text=Hello%21%20Could%20you%20help%20us%20with%20our%20visit%20for%20Arjun%20and%20Meera%27s%20wedding%3F" target="_blank" rel="noopener noreferrer" aria-label="Message the groom’s family on WhatsApp (opens in a new tab)">
+                <svg width="20" height="20" aria-hidden="true"><use href="#contact-whatsapp"/></svg><span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="farewell-scene" id="farewell" aria-labelledby="farewell-heading" hidden>
+      <div class="farewell-art">
+        <picture aria-hidden="true">
+          <source media="(max-aspect-ratio: 1/1)" srcset="art/closing/farewell-tall.webp">
+          <img class="farewell-image" src="art/closing/farewell-wide.webp" width="1585" height="992" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture class="farewell-wicks" aria-hidden="true">
+          <source media="(max-aspect-ratio: 1/1)" srcset="art/closing/flames-tall.webp">
+          <img src="art/closing/flames-wide.webp" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="farewell-heading">
+          <h2 id="farewell-heading"><span>Until We Celebrate</span> <span>Together</span></h2>
+          <p>Your presence will make our celebration complete.</p>
+        </div>
+        <footer class="farewell-signoff">
+          <p>With love,</p>
+          <h3>Arjun <i>&amp;</i> Meera</h3>
+          <p class="farewell-date"><time datetime="2027-01-24">24 January 2027</time> <span aria-hidden="true">·</span> Chennai</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <noscript><style>.front,.closed-silk,.house-light{display:none}.dedication{opacity:1}.invitation-flow > section[hidden]{display:block}</style></noscript>
+</body>
+</html>

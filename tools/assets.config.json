@@ -1,0 +1,19 @@
+{
+  "files": [
+    "art/silk.webp", "art/invitation-paper.webp", "art/jasmine-seal.webp",
+    "art/blessing/blessings-wide.webp", "art/blessing/blessings-tall.webp",
+    "art/blessing/invitation-card-blank.webp", "art/blessing/petal.webp",
+    "art/blessing/wave.webp", "art/blessing/lotus-divider-supplied.png"
+  ],
+  "directories": [
+    "art/film", "art/courtyard", "art/family-welcome", "art/two-of-us",
+    "art/blue-hour/ivory", "art/venue-map", "art/closing"
+  ],
+  "exclude": ["art/two-of-us/leaf-shadow.webp"],
+  "protectedPatterns": [
+    "art/silk.webp", "art/film/", "art/courtyard/bride-smile.webp", "art/courtyard/groom-smile.webp"
+  ],
+  "losslessPatterns": [
+    "-breeze.webp", "inscription.webp", "petal.webp", "wave.webp", "pen.webp"
+  ]
+}

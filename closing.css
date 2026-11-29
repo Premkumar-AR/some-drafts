@@ -1,0 +1,118 @@
+.invitation-flow { --closing-overlap: 90px; }
+.invitation-flow > .contact-scene { height: 38%; min-height: 330px; }
+.contact-scene {
+  container-type: size; isolation: isolate; z-index: 1; color: #691f28;
+}
+.contact-scene::before {
+  content: ""; position: absolute; inset: 0 0 calc(0px - var(--closing-overlap)); z-index: -1;
+  background: #f7e9d4 url("art/closing/contact-paper.webp") center top / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2 * var(--closing-overlap)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2 * var(--closing-overlap)), transparent);
+  pointer-events: none;
+}
+.contact-symbols { position: absolute; pointer-events: none; }
+.contact-content { width: min(88%, 1100px); margin: auto; padding-top: 39px; text-align: center; }
+#contact-heading {
+  margin: 0; font: 400 clamp(28px, 3.45cqw, 48px)/1.06 Baskerville, "Palatino Linotype", Georgia, serif;
+  letter-spacing: -.03em;
+}
+.contact-introduction { margin: .55em 0 0; font: 400 clamp(14px, 1.3cqw, 19px)/1.35 Georgia, serif; color: #59352b; }
+.contact-families {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 25px;
+}
+.contact-family + .contact-family { border-left: 1px solid #b88e5080; }
+.contact-name h3 { margin: 0; font: 400 clamp(21px, 1.9cqw, 28px)/1.12 Baskerville, "Palatino Linotype", Georgia, serif; }
+.contact-name p { margin: .28em 0 0; font: italic 400 clamp(16px, 1.6cqw, 23px)/1.12 Georgia, serif; color: #6b3d2d; }
+.contact-actions { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 16px; }
+.contact-actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 44px; padding: 7px 23px; border: 1px solid #a77a3f; border-radius: 999px;
+  color: #704327; background: #fbefdd94; text-decoration: none;
+  font: 400 clamp(14px, 1.4cqw, 20px)/1.15 Georgia, serif;
+  box-shadow: inset 0 1px 0 #fff9e9b0;
+  -webkit-tap-highlight-color: transparent;
+}
+.contact-actions svg { flex-shrink: 0; }
+.contact-actions .family-whatsapp { color: #255231; border-color: #527044; }
+.contact-actions a:hover { background: #fff8e8; box-shadow: 0 2px 7px #7e563624; }
+.contact-actions a:focus-visible { outline: 3px solid #8e4b33; outline-offset: 3px; }
+.farewell-scene {
+  display: grid; place-items: center; container-type: size; overflow: visible; isolation: isolate;
+  background: #ba938c; color: #681f28;
+}
+.farewell-art {
+  --farewell-photo-height: calc(100cqh + var(--closing-overlap));
+  position: relative; width: 100%; height: 100%; container-type: size;
+}
+.farewell-image {
+  position: absolute; left: 0; top: calc(0px - var(--closing-overlap)); display: block;
+  width: 100%; height: var(--farewell-photo-height);
+}
+.farewell-wicks {
+  display: none; position: absolute; left: 0;
+  top: calc(.529234 * var(--farewell-photo-height) - var(--closing-overlap));
+  width: 100%; height: calc(.051411 * var(--farewell-photo-height)); pointer-events: none;
+}
+.farewell-wicks img { display: block; width: 100%; height: 100%; }
+.farewell-heading { position: absolute; top: 9.5%; left: 10%; width: 80%; text-align: center; }
+#farewell-heading { margin: 0; font: 400 min(4.15cqw, 6.7cqh)/1.06 Baskerville, "Palatino Linotype", Georgia, serif; letter-spacing: -.03em; }
+.farewell-heading p { margin: .6em 0 0; font: italic 400 min(1.95cqw, 3.2cqh)/1.3 Georgia, serif; }
+.farewell-signoff {
+  position: absolute; top: 81.5%; left: 15%; width: 70%;
+  color: #f1d39b; text-align: center; text-shadow: 0 1px 2px #42201c, 0 0 10px #6a332754;
+  isolation: isolate;
+}
+.farewell-signoff::before {
+  content: ""; position: absolute; inset: -15% -8%; z-index: -1;
+  background: radial-gradient(ellipse, #48241b55, #48241b26 55%, transparent 75%);
+  pointer-events: none;
+}
+.farewell-signoff p { margin: 0; font: italic 400 min(2.1cqw, 3.4cqh)/1.1 Georgia, serif; }
+.farewell-signoff h3 { margin: .05em 0 .1em; font: italic 400 min(4.5cqw, 7.2cqh)/1.05 Baskerville, "Palatino Linotype", Georgia, serif; letter-spacing: -.025em; }
+.farewell-signoff h3 i { font-size: .84em; }
+.farewell-signoff .farewell-date { font: 400 min(1.75cqw, 2.8cqh)/1.25 Georgia, serif; }
+@media (max-aspect-ratio: 1/1) {
+  .invitation-flow { --closing-overlap: 60px; }
+  .farewell-wicks {
+    top: calc(.477528 * var(--farewell-photo-height) - var(--closing-overlap));
+    height: calc(.035581 * var(--farewell-photo-height));
+  }
+  .farewell-heading { top: 7%; left: 9%; width: 82%; }
+  #farewell-heading { font-size: min(8.4cqw, 4.8cqh); line-height: 1.02; }
+  #farewell-heading span { display: block; }
+  .farewell-heading p { font-size: min(4.5cqw, 2.3cqh); line-height: 1.2; margin-top: .6em; }
+  .farewell-signoff { top: 83%; left: 12%; width: 76%; }
+  .farewell-signoff p { font-size: min(5.7cqw, 3.8cqh); }
+  .farewell-signoff h3 { font-size: min(10cqw, 6.6cqh); }
+  .farewell-signoff .farewell-date { font-size: min(4.4cqw, 2.9cqh); }
+}
+@media (max-width: 600px) {
+  .invitation-flow { --closing-overlap: 40px; }
+  .invitation-flow > .contact-scene { height: auto; min-height: 0; container-type: inline-size; }
+  .contact-scene::before { background-size: auto 100%; }
+  .contact-content { width: 90%; padding: 42px 0 16px; }
+  .farewell-heading { top: 40px; }
+  #contact-heading { font-size: clamp(24px, 7cqw, 34px); }
+  .contact-introduction { font-size: 14px; }
+  .contact-families { grid-template-columns: 1fr; margin-top: 17px; }
+  .contact-family { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 14px 0; text-align: left; border-bottom: 1px solid #bc965d80; }
+  .contact-family + .contact-family { border-left: none; }
+  .contact-name h3 { font-size: 19px; }
+  .contact-name p { font-size: 14px; white-space: nowrap; }
+  .contact-actions { gap: 6px; margin-top: 0; }
+  .contact-actions a { padding: 7px 10px; gap: 5px; font-size: 14px; }
+  .contact-actions svg { width: 17px; height: 17px; }
+}
+@media (max-width: 375px) {
+  .contact-name h3 { font-size: 17px; }
+  .contact-name p { font-size: 12.5px; }
+  .contact-actions a { font-size: 12px; padding-inline: 9px; }
+  .contact-actions svg { width: 15px; height: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .farewell-scene[data-in-view] .farewell-wicks { display: block; }
+  .farewell-scene[data-motion] { --farewell-play: paused; }
+  .farewell-scene[data-motion="playing"] { --farewell-play: running; }
+  .farewell-scene[data-motion] .farewell-signoff { animation: farewell-signature 1s ease-out 1.1s both var(--farewell-play); }
+}
+@keyframes farewell-signature { from { opacity: 0; } to { opacity: 1; } }
